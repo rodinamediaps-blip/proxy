@@ -1,0 +1,7 @@
+function doGet(e) {
+  var url = e.parameter.url;
+  var token = e.parameter.token;
+  var opts = {headers: {"api-token": token}};
+  var res = UrlFetchApp.fetch(url, opts);
+  return ContentService.createTextOutput(res.getContentText()).setMimeType(ContentService.MimeType.JSON);
+}
